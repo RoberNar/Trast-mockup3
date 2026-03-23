@@ -1,0 +1,702 @@
+<!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="image.css">
+
+
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="logo">
+                <i class="fas fa-truck-moving"></i>
+                <span>eSTadía<span class="highlight">Digital</span></span>
+            </div>
+            <button class="sidebar-toggle" onclick="toggleSidebar()">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+        
+        <nav class="sidebar-nav">
+            <div class="nav-section">
+                <span class="nav-section-title">Módulos</span>
+                <a href="#" class="nav-item active" data-view="transportista" onclick="switchView('transportista')">
+                    <i class="fas fa-building"></i>
+                    <span>Transportista</span>
+                </a>
+                <a href="#" class="nav-item" data-view="conductor" onclick="switchView('conductor')">
+                    <i class="fas fa-id-card"></i>
+                    <span>Conductor</span>
+                </a>
+                <a href="#" class="nav-item" data-view="planta" onclick="switchView('planta')">
+                    <i class="fas fa-warehouse"></i>
+                    <span>Planta</span>
+                </a>
+                <a href="#" class="nav-item" data-view="agrosuper" onclick="switchView('agrosuper')">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Agrosuper</span>
+                </a>
+            </div>
+            
+            <div class="nav-section">
+                <span class="nav-section-title">Información</span>
+                <a href="#" class="nav-item" onclick="showInfo()">
+                    <i class="fas fa-info-circle"></i>
+                    <span>Acerca del Proyecto</span>
+                </a>
+            </div>
+        </nav>
+        
+        <div class="sidebar-footer">
+            <div class="user-info">
+                <div class="user-avatar">
+                    <i class="fas fa-user"></i>
+                </div>
+                <div class="user-details">
+                    <span class="user-name" id="sidebar-user-name">Usuario Demo</span>
+                    <span class="user-role" id="sidebar-user-role">Transportista</span>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Top Bar -->
+        <header class="top-bar">
+            <div class="top-bar-left">
+                <button class="mobile-menu-btn" onclick="toggleSidebar()">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <h1 class="page-title" id="page-title">Gestión de Servicios</h1>
+            </div>
+            <div class="top-bar-right">
+                <div class="notification-bell">
+                    <i class="fas fa-bell"></i>
+                    <span class="notification-badge">3</span>
+                </div>
+                <div class="date-display">
+                    <i class="far fa-calendar-alt"></i>
+                    <span id="current-date">19 Marzo 2026</span>
+                </div>
+                <button class="btn btn-outline btn-sm" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Cerrar Sesión</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Content Area -->
+        <div class="content-area">
+            
+            <!-- VIEW: LOGIN -->
+            <div id="view-login" class="view active">
+                <div class="login-container">
+                    <div class="login-card">
+                        <div class="login-header">
+                            <div class="logo-large">
+                                <i class="fas fa-truck-moving"></i>
+                                <span>eSTadía<span class="highlight">Digital</span></span>
+                            </div>
+                            <p class="login-subtitle">Plataforma de Digitalización de ST</p>
+                            <p class="login-description">Ruta de Innovación Agrosuper 2026</p>
+                        </div>
+                        
+                        <div class="login-body">
+                            <p class="login-instruction">Seleccione su rol para ingresar a la demo</p>
+                            
+                            <div class="login-options">
+                                <button class="login-option" onclick="login('transportista')">
+                                    <div class="option-icon" style="background: #E31E24;">
+                                        <i class="fas fa-building"></i>
+                                    </div>
+                                    <div class="option-text">
+                                        <strong>Transportista</strong>
+                                        <span>TRAST Logistics</span>
+                                    </div>
+                                </button>
+                                
+                                <button class="login-option" onclick="login('conductor')">
+                                    <div class="option-icon" style="background: #005B9F;">
+                                        <i class="fas fa-id-card"></i>
+                                    </div>
+                                    <div class="option-text">
+                                        <strong>Conductor</strong>
+                                        <span>App Móvil</span>
+                                    </div>
+                                </button>
+                                
+                                <button class="login-option" onclick="login('planta')">
+                                    <div class="option-icon" style="background: #27AE60;">
+                                        <i class="fas fa-warehouse"></i>
+                                    </div>
+                                    <div class="option-text">
+                                        <strong>Planta</strong>
+                                        <span>Agrosuper</span>
+                                    </div>
+                                </button>
+                                
+                                <button class="login-option" onclick="login('agrosuper')">
+                                    <div class="option-icon" style="background: #8E44AD;">
+                                        <i class="fas fa-chart-line"></i>
+                                    </div>
+                                    <div class="option-text">
+                                        <strong>Exportaciones</strong>
+                                        <span>Agrosuper</span>
+                                    </div>
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="login-footer">
+                            <p><i class="fas fa-shield-alt"></i> Demo MVP - Marzo 2026</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- VIEW: TRANSPORTISTA -->
+            <div id="view-transportista" class="view">
+                <!-- KPI Cards -->
+                <div class="kpi-grid">
+                    <div class="kpi-card">
+                        <div class="kpi-icon" style="background: rgba(0, 91, 159, 0.1);">
+                            <i class="fas fa-truck" style="color: #005B9F;"></i>
+                        </div>
+                        <div class="kpi-content">
+                            <span class="kpi-label">Servicios Activos</span>
+                            <span class="kpi-value" id="kpi-active-services">0</span>
+                            <span class="kpi-trend positive">
+                                <i class="fas fa-arrow-up"></i> 12% vs semana anterior
+                            </span>
+                        </div>
+                    </div>
+                    
+                    <div class="kpi-card">
+                        <div class="kpi-icon" style="background: rgba(39, 174, 96, 0.1);">
+                            <i class="fas fa-check-circle" style="color: #27AE60;"></i>
+                        </div>
+                        <div class="kpi-content">
+                            <span class="kpi-label">Documentación Completa</span>
+                            <span class="kpi-value" id="kpi-doc-complete">98%</span>
+                            <span class="kpi-trend positive">
+                                <i class="fas fa-arrow-up"></i> 38% vs proceso físico
+                            </span>
+                        </div>
+                    </div>
+                    
+                    <div class="kpi-card">
+                        <div class="kpi-icon" style="background: rgba(231, 76, 60, 0.1);">
+                            <i class="fas fa-times-circle" style="color: #E74C3C;"></i>
+                        </div>
+                        <div class="kpi-content">
+                            <span class="kpi-label">Estadías Rechazadas</span>
+                            <span class="kpi-value" id="kpi-rejected">1.5%</span>
+                            <span class="kpi-trend negative">
+                                <i class="fas fa-arrow-down"></i> 18.5% vs proceso físico
+                            </span>
+                        </div>
+                    </div>
+                    
+                    <div class="kpi-card">
+                        <div class="kpi-icon" style="background: rgba(243, 156, 18, 0.1);">
+                            <i class="fas fa-clock" style="color: #F39C12;"></i>
+                        </div>
+                        <div class="kpi-content">
+                            <span class="kpi-label">Tiempo Validación</span>
+                            <span class="kpi-value" id="kpi-validation-time">1.2 días</span>
+                            <span class="kpi-trend positive">
+                                <i class="fas fa-arrow-down"></i> 95% vs 60 días
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Services List -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">
+                            <i class="fas fa-list"></i> Servicios del Día
+                        </h3>
+                        <div class="card-actions">
+                            <button class="btn btn-outline btn-sm" onclick="refreshServices()">
+                                <i class="fas fa-sync-alt"></i> Actualizar
+                            </button>
+                            <button class="btn btn-primary btn-sm" onclick="createNewService()">
+                                <i class="fas fa-plus"></i> Nuevo Servicio
+                            </button>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div id="services-list" class="services-grid">
+                            <!-- Services injected by JS -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- VIEW: CONDUCTOR (Mobile App) -->
+            <div id="view-conductor" class="view">
+                <div class="mobile-app-container">
+                    <div class="mobile-app-frame">
+                        <!-- App Header -->
+                        <div class="app-header">
+                            <div class="app-header-top">
+                                <span class="signal-indicator">
+                                    <i class="fas fa-signal"></i>
+                                    <i class="fas fa-wifi"></i>
+                                    <i class="fas fa-battery-three-quarters"></i>
+                                </span>
+                                <span class="app-time" id="app-time">16:39</span>
+                            </div>
+                            <div class="app-header-main">
+                                <h3>Mi ST Digital</h3>
+                                <p>Servicio #<span id="mobile-service-id">---</span></p>
+                            </div>
+                        </div>
+
+                        <!-- App Content -->
+                        <div class="app-content">
+                            <!-- QR Section -->
+                            <div class="qr-section">
+                                <div class="qr-code">
+                                    <img src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=ST-DIGITAL-DEMO" alt="QR Code">
+                                </div>
+                                <p class="qr-label">Escanea en planta para registro</p>
+                                <span class="status-badge" id="mobile-status">PENDIENTE</span>
+                            </div>
+
+                            <!-- Service Info Card -->
+                            <div class="info-card">
+                                <div class="info-card-header">
+                                    <i class="fas fa-clipboard-list"></i>
+                                    <span>Información del Servicio</span>
+                                </div>
+                                <div class="info-card-body">
+                                    <div class="info-row">
+                                        <span class="info-label">
+                                            <i class="fas fa-warehouse"></i> Planta Destino
+                                        </span>
+                                        <span class="info-value" id="mobile-plant">---</span>
+                                    </div>
+                                    <div class="info-row">
+                                        <span class="info-label">
+                                            <i class="fas fa-clock"></i> Hora Citación
+                                        </span>
+                                        <span class="info-value" id="mobile-time">---</span>
+                                    </div>
+                                    <div class="info-row">
+                                        <span class="info-label">
+                                            <i class="fas fa-box"></i> Contenedor
+                                        </span>
+                                        <span class="info-value" id="mobile-container">---</span>
+                                    </div>
+                                    <div class="info-row">
+                                        <span class="info-label">
+                                            <i class="fas fa-hashtag"></i> Booking
+                                        </span>
+                                        <span class="info-value" id="mobile-booking">---</span>
+                                    </div>
+                                    <div class="info-row">
+                                        <span class="info-label">
+                                            <i class="fas fa-truck"></i> Patente
+                                        </span>
+                                        <span class="info-value" id="mobile-patent">---</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Temperature Info -->
+                            <div class="info-card temperature-card">
+                                <div class="info-card-header">
+                                    <i class="fas fa-thermometer-half"></i>
+                                    <span>Configuración Reefer</span>
+                                </div>
+                                <div class="info-card-body">
+                                    <div class="info-row">
+                                        <span class="info-label">Temperatura</span>
+                                        <span class="info-value" id="mobile-temp">-20°C</span>
+                                    </div>
+                                    <div class="info-row">
+                                        <span class="info-label">Ventilación</span>
+                                        <span class="info-value" id="mobile-vent">0%</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Action Buttons -->
+                            <div class="action-section" id="mobile-actions">
+                                <button class="btn btn-success btn-block btn-lg" onclick="driverAction('llegada')" id="btn-llegada">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                    <span>Registrar Llegada a Planta</span>
+                                </button>
+                                <button class="btn btn-primary btn-block btn-lg" onclick="driverAction('salida')" id="btn-salida" disabled>
+                                    <i class="fas fa-door-open"></i>
+                                    <span>Registrar Salida</span>
+                                </button>
+                                <button class="btn btn-outline btn-block" onclick="uploadEvidence()">
+                                    <i class="fas fa-camera"></i>
+                                    <span>Subir Evidencia (EIR/Fotos)</span>
+                                </button>
+                            </div>
+
+                            <!-- Timeline -->
+                            <div class="timeline-section" id="timeline-section" style="display: none;">
+                                <h4 class="timeline-title">
+                                    <i class="fas fa-history"></i> Historial del Viaje
+                                </h4>
+                                <div class="timeline" id="timeline">
+                                    <!-- Timeline items injected by JS -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- VIEW: PLANTA -->
+            <div id="view-planta" class="view">
+                <div class="plant-dashboard">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">
+                                <i class="fas fa-barcode"></i> Control de Acceso - Planta Rosario
+                            </h3>
+                            <span class="badge badge-success">
+                                <i class="fas fa-circle"></i> En Línea
+                            </span>
+                        </div>
+                        <div class="card-body">
+                            <div class="scan-instruction">
+                                <i class="fas fa-qrcode"></i>
+                                <h4>Escanear QR del Conductor</h4>
+                                <p>Seleccione un servicio activo para registrar timbre digital</p>
+                            </div>
+                            
+                            <div id="plant-scan-list" class="vehicle-list">
+                                <!-- Vehicle list injected by JS -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Timbre Panel -->
+                    <div class="card" id="plant-timbre-panel" style="display: none;">
+                        <div class="card-header">
+                            <h3 class="card-title">
+                                <i class="fas fa-stamp"></i> Registro de Timbre Digital
+                            </h3>
+                            <span class="badge" id="timbre-type-badge">INGRESO</span>
+                        </div>
+                        <div class="card-body">
+                            <div class="timbre-info-grid">
+                                <div class="timbre-info-item">
+                                    <span class="label">Patente</span>
+                                    <span class="value" id="timbre-patente">---</span>
+                                </div>
+                                <div class="timbre-info-item">
+                                    <span class="label">Conductor</span>
+                                    <span class="value" id="timbre-conductor">---</span>
+                                </div>
+                                <div class="timbre-info-item">
+                                    <span class="label">Planta</span>
+                                    <span class="value" id="timbre-plant">Rosario</span>
+                                </div>
+                                <div class="timbre-info-item">
+                                    <span class="label">Hora Registro</span>
+                                    <span class="value" id="timbre-hora">---</span>
+                                </div>
+                                <div class="timbre-info-item">
+                                    <span class="label">Fecha</span>
+                                    <span class="value" id="timbre-fecha">---</span>
+                                </div>
+                                <div class="timbre-info-item">
+                                    <span class="label">Dispositivo</span>
+                                    <span class="value">Tablet Portería #3</span>
+                                </div>
+                            </div>
+                            
+                            <div class="timbre-actions">
+                                <button class="btn btn-outline" onclick="cancelTimbre()">
+                                    <i class="fas fa-times"></i> Cancelar
+                                </button>
+                                <button class="btn btn-primary" onclick="confirmTimbre()">
+                                    <i class="fas fa-check"></i> Confirmar Timbre Digital
+                                </button>
+                            </div>
+                            
+                            <div class="timbre-legal">
+                                <p>
+                                    <i class="fas fa-info-circle"></i>
+                                    Este registro digital tiene equivalencia legal al timbre físico según Ley 19.799 de Firma Electrónica
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Today's Activity -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">
+                                <i class="fas fa-chart-bar"></i> Actividad del Día
+                            </h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="activity-stats">
+                                <div class="activity-stat">
+                                    <span class="stat-value" id="activity-ingresos">0</span>
+                                    <span class="stat-label">Ingresos</span>
+                                </div>
+                                <div class="activity-stat">
+                                    <span class="stat-value" id="activity-salidas">0</span>
+                                    <span class="stat-label">Salidas</span>
+                                </div>
+                                <div class="activity-stat">
+                                    <span class="stat-value" id="activity-en-planta">0</span>
+                                    <span class="stat-label">En Planta</span>
+                                </div>
+                                <div class="activity-stat">
+                                    <span class="stat-value" id="activity-completados">0</span>
+                                    <span class="stat-label">Completados</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- VIEW: AGROSUPER -->
+            <div id="view-agrosuper" class="view">
+                <!-- Executive KPIs -->
+                <div class="kpi-grid">
+                    <div class="kpi-card kpi-card-large">
+                        <div class="kpi-header">
+                            <span class="kpi-label">Tiempo Promedio Validación</span>
+                            <i class="fas fa-stopwatch" style="color: #27AE60;"></i>
+                        </div>
+                        <div class="kpi-value-large" style="color: #27AE60;">
+                            1.2 <span class="kpi-unit">días</span>
+                        </div>
+                        <div class="kpi-footer">
+                            <span class="kpi-target">Meta: &lt; 3 días</span>
+                            <span class="kpi-achievement">
+                                <i class="fas fa-check-circle"></i> 96% logrado
+                            </span>
+                        </div>
+                    </div>
+                    
+                    <div class="kpi-card kpi-card-large">
+                        <div class="kpi-header">
+                            <span class="kpi-label">Rechazos Doc. Incompleta</span>
+                            <i class="fas fa-file-excel" style="color: #27AE60;"></i>
+                        </div>
+                        <div class="kpi-value-large" style="color: #27AE60;">
+                            1.5 <span class="kpi-unit">%</span>
+                        </div>
+                        <div class="kpi-footer">
+                            <span class="kpi-target">Meta: &lt; 2%</span>
+                            <span class="kpi-achievement">
+                                <i class="fas fa-check-circle"></i> 92% logrado
+                            </span>
+                        </div>
+                    </div>
+                    
+                    <div class="kpi-card kpi-card-large">
+                        <div class="kpi-header">
+                            <span class="kpi-label">Ahorro Horas Hombre</span>
+                            <i class="fas fa-users" style="color: #005B9F;"></i>
+                        </div>
+                        <div class="kpi-value-large" style="color: #005B9F;">
+                            68 <span class="kpi-unit">hrs/sem</span>
+                        </div>
+                        <div class="kpi-footer">
+                            <span class="kpi-target">Base: 70 hrs/sem</span>
+                            <span class="kpi-achievement">
+                                <i class="fas fa-check-circle"></i> 97% logrado
+                            </span>
+                        </div>
+                    </div>
+                    
+                    <div class="kpi-card kpi-card-large">
+                        <div class="kpi-header">
+                            <span class="kpi-label">NPS Exportaciones</span>
+                            <i class="fas fa-smile" style="color: #F39C12;"></i>
+                        </div>
+                        <div class="kpi-value-large" style="color: #F39C12;">
+                            8.4 <span class="kpi-unit">/10</span>
+                        </div>
+                        <div class="kpi-footer">
+                            <span class="kpi-target">Meta: ≥ 7/10</span>
+                            <span class="kpi-achievement">
+                                <i class="fas fa-check-circle"></i> 120% logrado
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Validation Queue -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">
+                            <i class="fas fa-clipboard-check"></i> Cola de Validación Semanal
+                        </h3>
+                        <div class="card-actions">
+                            <button class="btn btn-outline btn-sm" onclick="exportReport()">
+                                <i class="fas fa-file-export"></i> Exportar Reporte
+                            </button>
+                            <button class="btn btn-success btn-sm" onclick="batchValidate()">
+                                <i class="fas fa-check-double"></i> Validar Todo
+                            </button>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>
+                                            <input type="checkbox" id="select-all" onchange="toggleSelectAll()">
+                                        </th>
+                                        <th>Servicio</th>
+                                        <th>Orden</th>
+                                        <th>Transportista</th>
+                                        <th>Planta</th>
+                                        <th>Ingreso</th>
+                                        <th>Salida</th>
+                                        <th>Horas Totales</th>
+                                        <th>Horas Libres</th>
+                                        <th>Pagables</th>
+                                        <th>Estado</th>
+                                        <th>Acciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="agrosuper-table">
+                                    <!-- Rows injected by JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Comparison Chart -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">
+                            <i class="fas fa-chart-compare"></i> Comparativa: Proceso Físico vs Digital
+                        </h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="comparison-grid">
+                            <div class="comparison-item">
+                                <div class="comparison-label">Tiempo Validación</div>
+                                <div class="comparison-bars">
+                                    <div class="comparison-bar physical">
+                                        <span>60 días</span>
+                                    </div>
+                                    <div class="comparison-bar digital">
+                                        <span>1.2 días</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="comparison-item">
+                                <div class="comparison-label">Documentación Completa</div>
+                                <div class="comparison-bars">
+                                    <div class="comparison-bar physical" style="width: 60%;">
+                                        <span>60%</span>
+                                    </div>
+                                    <div class="comparison-bar digital" style="width: 98%;">
+                                        <span>98%</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="comparison-item">
+                                <div class="comparison-label">Estadías Rechazadas</div>
+                                <div class="comparison-bars">
+                                    <div class="comparison-bar physical" style="width: 20%;">
+                                        <span>20%</span>
+                                    </div>
+                                    <div class="comparison-bar digital" style="width: 1.5%;">
+                                        <span>1.5%</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="comparison-item">
+                                <div class="comparison-label">Horas Revisión Manual</div>
+                                <div class="comparison-bars">
+                                    <div class="comparison-bar physical" style="width: 100%;">
+                                        <span>70 hrs/sem</span>
+                                    </div>
+                                    <div class="comparison-bar digital" style="width: 3%;">
+                                        <span>2 hrs/sem</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast">
+        <div class="toast-icon">
+            <i class="fas fa-check-circle"></i>
+        </div>
+        <div class="toast-content">
+            <span class="toast-message">Acción completada exitosamente</span>
+        </div>
+        <button class="toast-close" onclick="closeToast()">
+            <i class="fas fa-times"></i>
+        </button>
+    </div>
+
+    <!-- Info Modal -->
+    <div id="info-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Acerca de eSTadía Digital</h3>
+                <button class="modal-close" onclick="closeModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="info-section">
+                    <h4><i class="fas fa-project-diagram"></i> Proyecto</h4>
+                    <p><strong>ID:</strong> TRAST-AGROSUPER-2026-001</p>
+                    <p><strong>Programa:</strong> Ruta de Innovación Agrosuper 2026</p>
+                    <p><strong>Fecha Propuesta:</strong> 31-Marzo-2026</p>
+                    <p><strong>Duración Piloto:</strong> 12 semanas</p>
+                </div>
+                <div class="info-section">
+                    <h4><i class="fas fa-bullseye"></i> Objetivos</h4>
+                    <ul>
+                        <li>Digitalizar el proceso de Solicitud de Transporte (ST)</li>
+                        <li>Eliminar documentos físicos</li>
+                        <li>Reducir tiempo de validación de 60 días a &lt; 3 días</li>
+                        <li>Automatizar cruce con QAnalytics</li>
+                    </ul>
+                </div>
+                <div class="info-section">
+                    <h4><i class="fas fa-file-contract"></i> Referencias</h4>
+                    <p><strong>Bases Postulación:</strong> 27-Feb-2026 (Notaría Rancagua)</p>
+                    <p><strong>R-AG-01:</strong> Requisitos Operativos Agrosuper</p>
+                    <p><strong>OP-IN-04:</strong> Instructivo Exportación</p>
+                </div>
+                <div class="info-section">
+                    <h4><i class="fas fa-envelope"></i> Contacto</h4>
+                    <p><strong>TRAST:</strong> operaciones@trast.cl</p>
+                    <p><strong>Agrosuper:</strong> exportaciones@agrosuper.cl</p>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary" onclick="closeModal()">Cerrar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="javascript.js"></script>
